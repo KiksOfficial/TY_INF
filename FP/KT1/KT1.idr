@@ -68,16 +68,5 @@ tree1 = Branch (Branch Leaf (1,0.5) Leaf) (5,1.5) (Branch Leaf (7,2.5) Leaf)
 -- Just 2.5
 
 findClosestSmaller : Int -> BinTree (Int, Double) -> Maybe Double
-findClosestSmaller n tree =
-    case tree of
-        Leaf => Nothing
+findClosestSmaller n tree = ?rdsln
 
-        Branch l (x, y) r =>
-            if x >= n then
-                findClosestSmaller n l
-            else
-                case findClosestSmaller n r of
-                    Just val =>
-                        Just val
-
-                    Nothing => Just y

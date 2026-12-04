@@ -1,2 +1,4 @@
 package K8
 depends = contrib
+
+modules = K11

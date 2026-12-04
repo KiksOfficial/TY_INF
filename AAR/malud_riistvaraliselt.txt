@@ -1,0 +1,244 @@
+• CMOS (Complementary Metal-Oxide-Semiconductor) mälu (hoitakse ka kellaaega)
+  – Patareitoitega muutmälu, kus hoitakse BIOS Setup programmiga määratud süsteemiparameetreid
+
+• ROM mälude tüübid - hoitakse BIOS
+  – ROM (Read-only Memory) – ei kasutata enam
+  – PROM (Programmable Memory)
+  – EPROM (Erasable Memory)
+  – EEPROM või FlashROM (Electrically Erasable ROM)
+• ROM Shadowing
+
+  – BIOS tarkvara laadimine aeglasest püsimälust (ROM) kiiremasse operatiivmällu (RAM)
+
+
+DRAM – dünaamiline mälu.
+• Selle sisu tuleb perioodiliselt
+värskendada
+
+SRAM – staatiline mälu.
+• Pole vaja värskendada
+• On hästi kiire
+• Põhiliselt kasutatakse vahemäluks
+
+
+• SRAM rakk koosneb 6 transistorist
+• Täna kasutatakse ka 22nm ja 14nm Tri-Gate transistoreid
+• Näiteks
+• 65nm SRAM raku suurus on 0,57µm²
+• 22nm SRAM raku suurus on 0,092 µm²
+
+
+DRAM toopohimote
+
+idle - malu ootel
+Active - Malukontroller aktiveerib rea
+R/W - aktiveeritakse veerg ning toimub read/write
+Precharge - malukontroller deaktiveerib rea
+
+
+DRAM viiteajad
+
+tRCD - RAS to CAS Delay Time
+•Viide (tsüklite arv) rea- ja tulba aktiveerimiste vahel
+
+tCAS – Colum Address Strobe Time
+•Viide (tsüklite arv) tulba aktiveerimise ja lugemise/kirjutamise vahel
+
+tRAS - Row Active Strobe Time
+•Rea aktiivne oleku aeg
+
+tRP - RAS Precharge Time
+•Rea deaktiveerimise aeg
+
+tWR - Write Time
+
+Latents
+tCAS-tRCD-tRP-tRAS
+Näiteks: 7-7-7-20 või 4-4-4-12
+• tRCD - RAS to CAS Delay Time
+• tCAS - Colum Address Strobe Time
+• tRAS - Row Active Strobe Time
+• tRP - RAS Precharge Time
+• tWR - Write Time
+
+
+Mälumoodulid
+• SIMM (Single Inline Memory Module)
+– 30 kontakti
+– 10 bitine adresseerimine
+– 8/9 bitine andmesiin
+– Toide 5V ja suurus 256KB – 16MB
+– Kiirus 60 - 80 ns
+
+• FPM SIMM (Fast Page Mode SIMM)
+– Tuntud ka non-EDO nime all
+– 72 kontakti
+– 12 bitine adresseerimine
+– 32/36 bitine andmesiin
+– Toide 5V ja suurus 4 – 32MB
+– Kiirus 60 – 70 ns
+
+
+Mälumoodulid
+• EDO SIMM (Extended Data Output SIMM)
+– Välimuselt samasugune nagu FPM SIMM
+– U. 27% kiiruse kasvu
+– Toide 3,3V ja suurus kuni 128MB
+• EDO DIMM (EDO Dual Inline Memory Module)
+– Idee poolest nagu kaks SIMMi
+– Kontakte 168
+– 64/72 bitine andmesiin ja ECCga 80
+– Suurus kuni 32-128MB
+– Kiirus 60ns
+
+
+Mälumoodulid
+• SDRAM DIMM (Syncronous DRAM)
+– 168 kontakti
+– Kiirus on võrdne siinikiirusega
+– Ja kiirus kasv on u. 18%
+– Andmeedastus on sünkroniseeritud
+– 66MHz 15ns 100MHz 10ns, 133MHz 7,5ns
+(need pole samad mis asünkroonsetel)
+– Kuigi sokeldus on sama, mis EDO DIMMil on
+kontaktide funktsioonid erinevad
+– Olulised parameeter on CL ehk CAS Latency –
+Näitab mitu kella takti võtab aega mälul
+päringule vastamiseks
+
+
+DDR mälumoodulid
+• DDR DIMM (Double Data
+Rate DIMM)
+– 184 kontakti
+– Loeb ja kirjutab kaks korda takti
+jooksul
+– Toide 2,5V
+– Suurus >64MB
+
+MHz - Virtuaalne sagedus
+DDR - fyysiline taktsagedus
+PC - andme labilaskekiirus
+
+
+DDR2 mälumoodulid
+• DDR2 DIMM (Double Data Rate DIMM)
+– Muidu ikka DDR, aga muudetud
+elektriliste ühendustega, mis on
+immuunsemad mürade ja kajade
+suhtes
+– 240 kontakti
+– Loeb ja kirjutab kaks korda takti
+jooksul
+– IO puhvrid on 4 bitised
+– Toide 1,8V
+– Väiksem energiatarve
+
+
+• DDR3 DIMM (Double Data Rate DIMM)
+– Elektriliselt erinev võrreldes DDR2
+– 240 kontakti
+– Loeb ja kirjutab kaks korda takti
+jooksul
+– IO puhvrid on 8 bitised
+– Toide 1,5V või 1,35V (low voltage)
+– Väiksem energiatarve
+– Suurem latents
+
+
+DDR4 mälumoodulid
+• DDR4 DIMM (Double Data Rate DIMM)
+– Elektriliselt erinev võrreldes DDR3
+– 288 kontakti
+– Loeb ja kirjutab kaks korda takti
+jooksul
+– IO puhvrid on 8 bitised
+– Toide 1,2V
+– Kuni 40% väiksem energiatarve
+– Suurem latents
+– Mooduli suurus tulevikus kuni 256GB
+
+
+DDR5 mälumoodulid
+• DDR5 DIMM (Double Data Rate DIMM)
+– Jätkuvalt 288 kontakti, aga DDR4
+asemel ja vastupidi kasutada ei saa
+– Loeb ja kirjutab kaks korda takti
+jooksul
+– IO puhvrid on 16 bitised
+– Toide 1,1V
+– Kaks paralleelset 40bitist kanalit
+– Kiibisisene ECC (see ei tähenda, et
+mälumoodul oleks alati ECC
+moodulitega.)
+– Suurem latents
+– Mooduli suurus tulevikus kuni 2TB
+
+
+DDR, DDR2, DDR3 ja DDR4 tööpõhimõte
+================================================================================
+1. DDR SDRAM
+--------------------------------------------------------------------------------
+[ Mälu: 100MHz ] === (2 bitti) ===> [ I/O Puhvrid: 2bit, 100MHz ] ===> Andmesiin 200MT/s
+
+- Sisemine mälu taktsagedus: 100 MHz
+- Eellaadimine (prefetch) I/O puhvrisse: 2 bitti tsükli kohta
+- I/O puhvri taktsagedus: 100 MHz
+- Andmesiini edastuskiirus: 200 MT/s (megatransaktsiooni sekundis)
+
+2. DDR2 SDRAM
+--------------------------------------------------------------------------------
+[ Mälu massiiv: 100MHz kiibi kohta ] === (4 bitti) ===> [ I/O puhvrid: 4bit, 200MHz ] ===> Andmesiin 400MT/s
+
+- Sisemine mälu massiivi taktsagedus: 100 MHz kiibi kohta
+- Eellaadimine (prefetch) I/O puhvrisse: 4 bitti tsükli kohta
+- I/O puhvri taktsagedus: 200 MHz
+- Andmesiini edastuskiirus: 400 MT/s
+
+3. DDR3 ja DDR4 SDRAM
+--------------------------------------------------------------------------------
+[ Mälu massiiv: 100MHz kiibi kohta ] === (8 bitti) ===> [ I/O puhvrid: 8bit, 400MHz ] ===> Andmesiin 800MT/s
+
+- Sisemine mälu massiivi taktsagedus: 100 MHz kiibi kohta
+- Eellaadimine (prefetch) I/O puhvrisse: 8 bitti tsükli kohta
+- I/O puhvri taktsagedus: 400 MHz
+- Andmesiini edastuskiirus: 800 MT/s
+
+================================================================================
+Kokkuvõte: Sisemine mälumassiivi sagedus jääb samaks (100 MHz), kuid I/O puhvrite
+laius (2bit -> 4bit -> 8bit) ja siini sagedus kahekordistuvad iga põlvkonnaga.
+
+
+DDR mälumoodulite markeeringud
+• DDR(x)-(y)yyy näiteks DDR-400, DDR3-1333 või DDR5-5200
+– x tähistab DDR põlvkonda (1. põlvkonna puhul 1 ei kirjutata)
+– (y)yyy tähistab mälumooduli siinikiirust MT/s või MHz
+• PC(x)-(y)yyyy näiteks PC-3200, PC3-10600 või PC5-41600
+– x tähistab DDR põlvkonda (1. põlvkonna puhul 1 ei kirjutata)
+– (y)yyyy tähistab mälumooduli andmeedastuskiirust MB/s
+• Mälumooduli andmesiin on 64 bitine ehk andmeid edastatakse 8 baidi
+kaupa.
+• Seega siis saab DDR ja PC notatsiooni vahelisi teisendusi teha lihtsalt 8’ga
+korrutades või jagades.
+
+
+SEDA LAHEB EKSAMIL VAJA !!!!!!!!!!!!!!!!!!!!!!!!!
+Latentsi arvutamine
+• Võtame näitena DDR5-4800 CL40
+– Siini kiirus 4800 MHz
+– Ühe tsükli jooksul kaks operatsiooni, seega jagame kahega
+4800 MHz / 2 = 2400 MHz
+– Seega ühe tsükli aeg on 1 / 2400 MHz * 1000 = 0,4166667 ns
+– Latentsi tsükleid 40
+– Ehk 40 * 0,4166667 ns ≈ 16,67 ns
+
+
+Sarnased, kuid erinevad
+• Single-sided / Double-sided
+• Single-rank / Double-rank / Quad-rank
+– „Rank“ on iseseisvalt adresseeritav 64 bitine
+mälumooduli piirkond
+• Single channel / Double channel / Triple
+channel
+
+

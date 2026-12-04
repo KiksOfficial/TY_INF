@@ -1,0 +1,196 @@
+Kes juhib teie virtuaalmasina riistvara?
+
+Virtuaalmasinal on oma kernel, mälu, protsessid, kettad, vorguliidesed. Sama fyysilist arvutit kasutab ka host
+
+Host - fyysiline arvuti ja selle kaitukeskkond: Annab VM-le ressursid
+Guest - VM-s tootav OS. Naeb talle esiteatud virtuaalseid ressursse
+
+Kuidas saab külalise tuum riistvara juhtida, kui host peab säilitama
+kontrolli?
+
+
+Üks arvuti, mitu iseseisvat keskkonda
+
+1960. aastad  - IBM-i CP/CMS: mitu virtuaalmasinat ühel suurarvutil.
+1998 / 1999  - VMware asutamine / Workstationi esimene väljalase x86 arvutile
+Tanapaev - Serverite koondamine, eraldatud katsekeskkonnad ja pilve VM-id
+
+Mitu väikese koormusega teenust saab jagada 1 voimsat hosti
+CPU, RAM, ketas ja võrk jäävad jaavad yhiseks ning piiratud ressursideks
+Eraldatud keskkond ei tähenda automaatselt eraldi füüsilist jõudlust.
+
+
+Virtuaalmasina sees ja väljaspool
+
+
+[VM A: rakendused/protokollid]   [VM A: rakendused/protokollid]
+[Kylalise tuum]                  [Kylalise tuum]
+[vCPU, RAM ja seadmed]           [vCPU, RAM ja seadmed]
+[virtualiseerimisplatvorm: hypervisor ja abiteenused]
+[Fyysiline CPU, RAM, salveti ja vorguseadmed]
+
+Külalise „füüsiline masin” on hosti loodud ja kontrollitud vaade.
+
+Emulatsioon: masina jäljendamine
+
+• Tarkvara jäljendab CPU või seadme
+käitumist.
+• CPU emulatsioon võib ületada
+käsustiku erinevuse.
+• Käskude tõlkimine lisab tööd.
+• Emuleerida saab ka ainult seadet,
+näiteks võrgukaarti.
+
+[ARM-i jaokskoostatud kylalise kood] -> [QEMU TCG kaskude tarkvaraline teostus] -> [Hosti x86 CPU]
+CPU emulatsioon ja seadme emulatsioon on eraldi valikud.
+
+
+Täielik virtualiseerimine
+
+Full virtualization
+Platvorm esitab masina liidese, millel saab töötada OS, mis ei vaja
+virtualiseerimise jaoks kohustuslikke muudatusi.
+
+• Külaline saab käivituda ning hallata oma protsesse ja virtuaalseid seadmeid.
+• Hüperviisor säilitab kontrolli tegelike ressursside üle.
+• Tarkvaralised võtted: püünised ja emuleerimine, vajadusel koodi dünaamiline
+tõlkimine.
+• Riistvaraline tugi võib sama eesmärki tõhusamalt teostada.
+„Täielik” ei tähenda, et iga CPU käsk tuleb tarkvaras emuleerida.
+
+
+Riistvaraline virtualiseerimistugi
+
+x86 näited: Intel VT-x ja AMD-V
+Kylalise kood tootab fyysilisel CPU-l
+Hüperviisor käsitleb sekkumist vajavat sündmust
+CPU eristab külalise käitamist hüperviisori kontrollist
+
+• Tavapärased käsud saavad täituda otse protsessoril.
+• Valitud sündmused ja toimingud annavad juhtimise hüperviisorile.
+• EPT / NPT lisavad riistvaralise toe külalise mälu tõlkimisele.
+
+
+Paravirtualiseerimine
+
+Emuleeritud seade {
+    1. Tavapärane seadmedraiver
+    2. Registrite ja seadme käitumise mudel
+    3. Hosti I/O teostus
+  }
+
+Paravirtualiseeritud I/O (kylalissysteem teab, et on virtualiseeritud) {
+    1. Virtualiseerimist tundev draiver
+    2. Kokkulepitud liides ja päringujärjekorrad
+    3. Hosti I/O teostus
+  }
+
+Xen PV: koostöö ka külalise tuumas. Virtio: näiteks võrgu- ja kettadraiverid.
+Riistvaraliselt käitatav CPU ja paravirtualiseeritud I/O sobivad ühte VM-i.
+
+
+Hüperviisori asukoht: Type 1 ja Type 2
+
+Type 1: hüperviisor riistvara kohal {
+    1. Külaliste OS-id ja rakendused
+    2. Hüperviisor
+    3. Fyysiline riistvara 
+  }
+Näiteks Xen, Hyper-V ja ESXi.
+
+Type 2: hostitud platvorm {
+    1. Kylalise OS ja rakendused
+    2. Virtualiseerimistarkvara
+    3. Hosti OS ja tuumakomponendid
+    4. Füüsiline riistvara
+  }
+
+Näiteks VirtualBoxi hostitud arhitektuur.
+
+Hüperviisori tüüp ei määra CPU ega I/O teostusviisi.
+
+
+Millist rolli täidavad tuttavad nimed?
+================================================================================
+
+Lahendus: QEMU + KVM
+Põhiroll: QEMU: masinamudel. KVM: Linuxi tuumaosa.
+Mida meelde jätta?: Riistvaraline CPU käitamine koos virtio I/O-ga.
+--------------------------------------------------------------------------------
+Lahendus: Xen
+Põhiroll: Type 1 hüperviisor.
+Mida meelde jätta?: PV, riistvaraline käitamine ja kombinatsioonid.
+--------------------------------------------------------------------------------
+Lahendus: VirtualBox
+Põhiroll: Hostitud VM-platvorm.
+Mida meelde jätta?: Praktikumi VM-id ja külalise integratsioon.
+--------------------------------------------------------------------------------
+Lahendus: Hyper-V
+Põhiroll: Hüperviisor ja Windowsi juurpartitsioon.
+Mida meelde jätta?: Windowsi kaudu hallatav Type 1 lahendus.
+--------------------------------------------------------------------------------
+Lahendus: VMware ESXi
+Põhiroll: Serverihüperviisor.
+Mida meelde jätta?: Type 1: VM-id füüsilisel serveril.
+================================================================================
+
+Kokkuvõte: Toote nimi, hüperviisori tüüp ja I/O meetod kirjeldavad eri asju.
+
+
+Guest Additions ja külalise koostöö
+
+Guest Additions - Külalisse paigaldatavad draiverid ja teenused {
+  Ekraani suuruse muutmine.
+  Jagatud kaustad ja lõikelaud.
+  Kella ning hiire integratsioon.
+  }
+
+Paravirtualiseerimisliides - Külalise OS-i koostöö hüperviisoriga. {
+  Näiteks tõhusam ajamõõtmine.
+  Tugi võib olla tuumas juba olemas.
+  VirtualBox saab esitada KVM-i või Hyper-V liidese.
+  }
+
+Paravirtualiseerimine võib töötada ilma Guest Additionsita.
+
+
+vCPU saab aega päris protsessoril
+
+Kylalise loimed --(kylalise ajastaja)-> VM'i CPU'd --(hosti/hyperviisori ajastaja)-> Hosti CPU-d <- Teiste Vm-de VCPU-d ja hosti too
+
+2 vCPU-d ei tähenda automaatselt kahte ainult sellele VM-ile eraldatud
+tuuma.
+
+
+Virtuaalmasina aadressitõlge
+
+Protsessi virtuaalaadress 0x004031A0 --(kylalise OS-i lehekyljetabel)-> Külalise füüsiline aadress 0x000071A0 --(Hüperviisori seadistatud EPT / NPT tabelid)-> Hosti füüsiline aadress 0x012AB1A0
+
+Õppemudel: mõlemas etapis 4 KiB lehed
+Lehe sees jääb nihe 0x1A0 samaks. Muutub lehekülje / kaadri number.
+Riistvara teeb tõlke ja kasutab TLB-d. Hüperviisor määrab, milliste hosti mälukaadriteni
+külaline pääseb.
+
+
+Faili lugemine virtuaalmasina sees
+
+================================================================================
+
+[ 1. Ülemine kiht ]
+Rakendus: read() | Külalise tuum: VFS, failisüsteem, lehevahemälu
+          |                                           |
+          v                                           v
+[ 2. Keskosa - kaks alternatiivset haru ]
+Haru A: Emuleeritud kontroller             Haru B: Virtio-seade
+        Tavalise seadme draiver                    Virtualiseerimist tundev draiver
+          |                                           |
+          v                                           v
+[ 3. Alumine kiht ]
+Hosti I/O tagarakendus: kettatõmmis / plokkseade / võrgusalvestus
+
+--------------------------------------------------------------------------------
+Selgitused:
+- Vahemälutabamus võib päringu lõpetada juba külalises. Kaks haru näitavad
+  alternatiivseid seadme liideseid.
+- Kokkuvõte: Sama read() saab kasutada erinevat teed tegeliku salvestuseni.
+- Allikad: QEMU: seadmemudelid ja virtio; Linux VFIO: seadme läbipääs ja IOMMU

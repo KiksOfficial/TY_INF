@@ -7,7 +7,7 @@ pohiomadused {
     Voimaldab mitutyheaegset kommunikatsiooni
     Quality of Service - boimalik siini peal teatud andmeyhendusi prioriteetsemaks seada
     Vaike latency
-    Veakindlus
+    VeakiExpressCards
   }
 
 PCIe sys topoloogiasse lisatut kommutaator (switch)

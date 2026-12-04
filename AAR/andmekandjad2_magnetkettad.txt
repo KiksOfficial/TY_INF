@@ -1,0 +1,84 @@
+1. MAGNETKETTAD (HDD) JA NENDE KASUTUSALAD
+------------------------------------------------------------------------
+* Peamised omadused:
+  - Hea kiirus ja operatiivne kirjutamine
+  - Suur salvestusmaht
+
+* Peamised kasutusalad:
+  - Suured, turvalised ja kiired andmemassiivid (RAID) serverites
+  - Vahepuhver andmete töötlemise ajaks
+  - Andmevarundus (backup)
+
+* Visuaalsed ja selgitavad videod kõvaketta tööst ja salvestamisest:
+  - Magnetkettale salvestamine: https://www.youtube.com/watch?v=xb_PyKuI7II
+  - Kuidas kõvaketas töötab (1): https://www.youtube.com/watch?v=9eMWG3fwiEU
+  - Kuidas kõvaketas töötab (2): https://www.youtube.com/watch?v=wtdnatmVdIg
+
+
+2. MAGNETKETTA JAOTAMINE JA STRUKTUUR
+------------------------------------------------------------------------
+* Füüsiline ja loogiline jaotus kettal:
+  - Rada (track): kontsentriline ring ketta salvestuspinnal.
+  - Sektor (sector): raja väikseim adresseeritav osa (NB! Ei ole sama
+    mis geomeetriline sektor).
+  - Silinder (cylinder): moodustub üksteise kohal olevatest kõikide
+    salvestuspindade radadest.
+  - Tsoon (zone): radade rühmitamine vastavalt kaugusele keskpunktist
+    (kasutusel enamasti, mitte alati; välimistele radadele mahub rohkem
+    sektoreid).
+
+* Failisüsteemi tasandi jaotus:
+  - Klaster (cluster): failisüsteemi väikseim eraldatav andmeüksus, mis
+    koosneb ühest või mitmest sektorist.
+
+
+3. KÕVAKETTA SALVESTUS- JA JÕUDLUSTEHNOLOOGIAD
+------------------------------------------------------------------------
+* NCQ (Native Command Queuing):
+  - Tehnoloogia, mis võimaldab kõvakettal endal optimeerida lugemis- ja
+    kirjutamiskäskude täitmise järjekorda, et vähendada lugemispea
+    liikumist ja suurendada jõudlust.
+
+* SMR (Shingled Magnetic Recording - sindeltüüpi magnetsalvestus):
+  - Kirjutusrajad kattuvad osaliselt üksteisega (nagu katusekivid),
+    mis võimaldab suurendada andmetihedust ja mahtu (nt 8 TB -> 15 TB -> 48 TB
+    arengusuunad teiste tehnoloogiatega kombineeritult).
+  - Lisainfo ja video:
+    * https://www.youtube.com/watch?v=3UFUfv9n420
+    * http://www.storagereview.com/what_is_shingled_magnetic_recording_smr/
+    * http://www.anandtech.com/show/9858/seagate-hard-disk-drives-set-to-stay-relevant-for-20-years
+
+* Heeliumiga täidetud kõvakettad:
+  - Õhu asemel kasutatakse hermeetilises korpuses heeliumi (väiksem tihedus).
+  - Vähendab hõõrdumist ja turbulentsi, võimaldab paigutada korpusesse
+    rohkem kettaid (plaate) ning vähendab märgatavalt energiatarvet.
+
+* MACH.2 Multi-Actuator kõvakettad (Seagate):
+  - Kõvakettal on mitu sõltumatut lugemis-/kirjutamispeade ajamit
+    (actuator), mis võimaldab lugeda ja kirjutada andmeid paralleelselt
+    ning kahekordistab suure mahuga ketaste järjestikuse andmeedastuskiiruse.
+  - Lisainfo: https://www.seagate.com/gb/en/innovation/multi-actuator-hard-drives/
+
+
+4. HÜBRIIDKÕVAKETTAD (SSHD)
+------------------------------------------------------------------------
+* SSHD (Solid-State Hybrid Drive või Solid-State Hard Disk):
+  - Lisaks tavalisele dünaamilisele vahemälule (DRAM) on kõvakettale
+    paigutatud ka püsimälu (Flash-vahemälu).
+
+* Peamised eelised:
+  - Kokkuhoid energiatarbimises (kuni 80%), kuna magnetketas ei pea
+    pidevalt pöörlema.
+  - Arvuti kiirem alglaadimine (boot) ja unerežiimist ärkamine.
+  - Suurem töökindlus tänu paremale põrutuskindlusele (magnetketas seisab
+    enamiku ajast).
+
+* Ajalugu ja statistiline taust (Microsofti ja Samsungi koostöö):
+  - SSHD tehnoloogiat (algselt SSHDD) hakati arendama koos Windows Vista
+    väljatöötamisega.
+  - Windows XP kettakasutuse uuringu tulemused (> 9 000 000 10-minutilist
+    aktiivse kasutamise intervalli akutoitel):
+    * 93% juhtudest kirjutatakse 10 minuti jooksul vähem kui 64 MB
+      unikaalset infot.
+    * See näitas, et väikese Flash-puhvri abil saab hoida magnetketta
+      enamiku ajast väljalülitatuna.

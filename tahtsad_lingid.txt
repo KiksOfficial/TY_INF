@@ -10,3 +10,14 @@ https://teams.cloud.microsoft/
 
 Nextcloud
 http://192.168.1.167:8080/apps/dashboard/
+
+!TODO
+// opsys moodle praks
+// opsys loengu test
+// sissejuh videod
+mate kt
+fp kt
+sissejuh mot. kiri
+veebilehe projekt tleb saata
+Ilutrükk ja p:wqa
+arsimine? (tagasiside) func proge

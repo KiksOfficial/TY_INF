@@ -254,4 +254,50 @@ DNS-i TTL mõõdab aega; IP TTL piirab hüppeid.
 dig küsib DNS-i; getent kasutab süsteemi nimeallikaid.
 
 
+HTTP sõnum ja HTTPS kaitse
+
+TCP annab jarjestatud baidivoo (toru)
+HTTP protokoll liigub TCP toru sees ning maarab kuidas browser serveriga raagib
+iga veebilahe paises peab olema encoding
+HTTP puhul tyhi rida tahenabb paringu loppu
+TCP elab kauem kui HTTP
+
+Meie näites: HTTP/1.1 üle TLS-i üle TCP
+TLS kaitseb sisu ja võimaldab kontrollida serveri identiteeti. Klient kontrollib
+sertifikaadi usaldusahelat ning nime sobivust.
+http rakenduse kihi protokoll
+
+HTTP/3 kasutab QUIC-i üle UDP. TCP ise ei määra HTTP sõnumipiire.
+
+
+IPv6: aadress ja seadistus
+
+128-bitine aadress
+2001:db8:11::66/64
+• :: lühendab nullrühmi ühe
+korra.
+• fe80::1: lingikohalik.
+• ::1: oma arvuti.
+
+Dokumentatsiooniaadressid:
+2001:db8::/32.
+Tavalises automaatses seadistuses tuleb vaikevärav RA-st.
+Vaatlus: ip -6 addr, ip -6 route, ip -6 neigh.
+
+NDP - Naabrid ja ruuterid (ICMPv6)
+RA - Prefiksid ja vaikevärava info
+SLAAC - Host moodustab aadressi
+DHCPv6 - Aadressid ja/või muud seaded
+
+
+Tõrkeotsing: milline etapp ei tööta?
+
+Nimelahendus - getent hosts, dig - Kas nimi annab õige aadressi?
+Kohalik võrk - ip addr, ip route, ip neigh - Kas aadress, tee, ja naaber on olemas?
+Ruuterid - Marsruudid, edastus, NAT - Kas vastusel on tagasitee
+TCP teenus - ss -ltn, ss -tn - kas server kuulab ja yhendus tekib
+TLS/HTTP - curl -v <URL> - Kas sertifikaat ja vastus sobivad
+
+Edukas ping ei tõenda veebiteenuse töötamist.
+Sama kontrollijada kehtib ka virtuaalmasinas ja konteineris.
 

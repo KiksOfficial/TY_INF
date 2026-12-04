@@ -1,0 +1,106 @@
+1. PÜSIMÄLU MOODULID (NVDIMM / HDIMM)
+------------------------------------------------------------------------
+* NVDIMM (Non-Volatile Dual In-line Memory Module) ehk Hybrid DIMM (HDIMM):
+  - DRAM-mälumoodul, mis säilitab info ka toite kadumisel.
+  - Mooduli peal on kombineeritud nii kiire DRAM kui ka säilmälu (Flash).
+  - Füüsiline sokeldus on sama nagu tavalistel DDR4 mäludel.
+
+* Muud arenduses olevad püsimälu tehnoloogiad:
+  - MRAM (Magnetoresistive RAM)
+  - PRAM (Phase-change RAM), tuntud ka kui PCM
+  - RRAM (Resistive RAM)
+
+* Lisamaterjalid ja viited:
+  - VMware vSphere PMEM tugi: https://storagehub.vmware.com/t/vsphere-storage/vsphere-6-7-core-storage-1/pmem-persistant-memory-nvdimm-support-in-vsphere/
+  - NVDIMM kiirus ja latents: https://www.youtube.com/watch?v=LmvyQ2ROQ6s
+  - 13 798 674 IOPS/s demo: https://www.youtube.com/watch?v=8WMXkMLJORc
+  - Intel Optane DC: https://newsroom.intel.com/editorials/re-architecting-data-center-memory-storage-hierarchy/
+  - Micron 32GB DDR4 NVDIMM-N: https://www.anandtech.com/show/12029/micron-announces-32gb-ddr4-nvdimmn-modules
+
+2. ANDMEMAHUD JA ÜHIKUD
+------------------------------------------------------------------------
+* Kümnendkordajad (SI-süsteem, astmed 10^n):
+  Sümbol | Nimetus | Kordaja | Väärtus
+  -------|---------|---------|------------------------
+  k      | kilo    | 10^3    | 1 000
+  M      | mega    | 10^6    | 1 000 000
+  G      | giga    | 10^9    | 1 000 000 000
+  T      | tera    | 10^12   | 1 000 000 000 000
+  P      | peta    | 10^15   | 1 000 000 000 000 000
+  E      | eksa    | 10^18   | 1 000 000 000 000 000 000
+  Z      | zetta   | 10^21   | 1 000 000 000 000 000 000 000
+
+* Kahendkordajad (IEC-standard, astmed 2^n):
+  Sümbol | Nimetus            | Kordaja | Väärtus
+  -------|--------------------|---------|--------------------------
+  Ki     | kilobinary (kibi)  | 2^10    | 1 024
+  Mi     | megabinary (mebi)  | 2^20    | 1 048 576
+  Gi     | gigabinary (gibi)  | 2^30    | 1 073 741 824
+  Ti     | terabinary (tebi)  | 2^40    | 1 099 511 627 776
+  Pi     | petabinary (pebi)  | 2^50    | 1 125 899 906 842 624
+  Ei     | eksabinary (exbi)  | 2^60    | 1 152 921 504 606 846 976
+  Zi     | zettabinary (zebi) | 2^70    | 1 180 591 620 717 411 303 424
+
+* Kümnend- ja kahendkordajate vaheline erinevus (kasvab ühiku suurenedes):
+  - k vs Ki : ~2,3% (täpsemalt 2,4%)
+  - M vs Mi : ~4,6% (täpsemalt 4,86%)
+  - G vs Gi : ~6,9% (täpsemalt 7,37%)
+  - T vs Ti : ~9,1% (täpsemalt 9,95%)
+  - P vs Pi : ~11,2% (täpsemalt 12,59%)
+  - E vs Ei : ~13,3% (täpsemalt 15,29%)
+  - Z vs Zi : ~15,3% (täpsemalt 18,06%)
+
+3. ANDMEKANDJAD
+------------------------------------------------------------------------
+Peamised andmekandjate tüübid:
+  1. Perfokaart
+  2. Magnetlindid
+  3. Magnetkettad
+  4. Optilised kettad
+  5. Flash-mälud
+
+3.1. Perfokaart
+  - Andmekandja andmete sisestamiseks arvutisse (infot kannab auk paberis).
+  - Ajalugu: võeti kasutusele 1726. aastal kangastelgede programmeerimiseks.
+  - Kadusid kasutuselt 1970. aastatel, asendati magnetlintidega.
+
+3.2. Magnetlindid
+  - Kasutusalad ja andmemahud:
+    * 1 tund pakkimata heli ≈ 530 MB
+    * 1 tund pakkimata SD videot ≈ 100 GB
+    * 1 tund pakkimata FullHD videot ≈ 800 GB
+  - Tänapäeval jätkuvalt üks odavamaid viise suurte andmemahtude
+    pikaajaliseks salvestamiseks ja arhiveerimiseks.
+
+- LTO (Linear Tape-Open) põlvkondade arengu kokkuvõte (LTO-1 kuni LTO-9):
+    * Põlvkonnad ja ajavahemik: 9 põlvkonda aastatel 2000–2020 (LTO-1 -> LTO-9).
+    * Andmemahu kasv: kasvanud 180 korda (100 GB -> 18 TB pakkimata kujul).
+    * Kirjutus-/lugemiskiirus: kasvanud 20 korda (20 MB/s -> 400 MB/s).
+    * Füüsiline areng:
+      - Lindi paksus on vähenenud (8,9 µm -> 5,6 µm), mis võimaldab kerida
+        kassetti pikema lindi (609 m -> 1035 m).
+      - Radade arv lindil on kasvanud üle 17 korra (384 -> 6656 rada).
+    * Lisandunud funktsioonid:
+      - Pakkimine: alguses 2:1, alates LTO-6-st (2012) 2,5:1.
+      - WORM (ühekordne kirjutamine / arhiveerimiskindlus): alates LTO-3 (2005).
+      - Riistvaraline krüpteerimine: alates LTO-4 (2007).
+      - Partitsioneerimine (failisüsteemi tugi, nt LTFS): 2 partitsiooni
+        alates LTO-5 (2010), 4 partitsiooni alates LTO-6 (2012).
+
+  - Lintide puudused:
+    * Ei sobi juhupöörduseks (andmeid peab lugema järjest; õige koha
+      leidmine lindilt võtab kaua aega).
+    * Piiratud korduvkasutatavus ja füüsiline haprus: lindid on väga
+      õhukesed ning võivad venida, katkeda ja kortsuda.
+    * Lugemis- ja kirjutamisseadmed on suured ja kallid.
+
+  - LTO seadmete näited:
+    * Üksikseade: https://www.youtube.com/watch?v=75xm3JMxWE0
+    * Jukebox seade (lindirobot): https://www.youtube.com/watch?v=sYgnCWOVysY
+
+3.3. Magnetkettad ja nende kasutusalad
+  - Eelised: hea kiirus, operatiivne kirjutamine ja suur salvestusmaht.
+  - Peamised kasutusalad:
+    * Suured, turvalised ja kiired andmemassiivid (RAID) serverites.
+    * Vahepuhver andmete töötlemise ajaks.
+    * Andmevarundus (backup).

@@ -11,10 +11,12 @@ import Data.Vect
 -- vektorist elemendi antud indeksil.
 
 addAt : (k:Nat) -> a -> Vect (k+n) a -> Vect (k+1+n) a
-addAt = ?addAt_rhs
+addAt 0 x xs = x :: xs
+addAt (S n) el (x::xs) = x :: addAt n el xs
 
 removeFrom : (k:Nat) -> Vect (k+1+n) a -> Vect (k+n) a
-removeFrom = ?removeFrom_rhs
+removeFrom Z (x::xs) = xs
+removeFrom (S n) (x::xs) = x :: removeFrom n xs
 
 -- Näiteks:
 -- Main> addAt 4 'x' ['a', 'b', 'c', 'd', 'e']
@@ -51,7 +53,9 @@ namespace Lin
  
 -- a) seqL -- rakendab funktsioonid järjest
 seqL : (1 _: Lin.List ((1 _ : a) -> a)) -> (1 _: a) -> a
-seqL = ?seqL_rhs
+seqL [] x = x
+seqL (y :: z) x = seqL z (y x)
+
  
 -- Näited:
 -- Main> seqL [add 1, add 2] 0
@@ -61,7 +65,8 @@ seqL = ?seqL_rhs
  
 --  b) mapL -- foldr, kus akumulaator ja list on lineaarsed
 foldLl : ((1 _ : a) -> (1 _ : b) -> a) -> (1 _ : Lin.List b) -> a -> a
-foldLl = ?foldLl_rhs
+foldLl f [] y = y
+foldLl f (x::xs) y = f (foldLl f xs y) x
 
 -- Näited:
 -- Main> foldLl (\ x, y => mul x y) [2,0] 1

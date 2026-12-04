@@ -1,0 +1,211 @@
+1. VIRTUAALMASINAST PILVETEENUSENI
+------------------------------------------------------------------------
+* Virtuaalmasin (VM) pilves (näide: veeb-1):
+  - Külalise vaatest jäävad OS-i ülesanded samaks (nt 2 vCPU-d, 4 GiB RAM-i,
+    püsiv ketas ja virtuaalne võrgukaart).
+  - Uus küsimus: milline füüsiline server (host) annab VM-ile ressursid?
+
+* VM-farm (klaster):
+  - Koosneb mitmest füüsilisest hostist (nt H1, H2, H3), millel on oma
+    protsessorid ja muutmälu.
+  - Klastril on ühine halduskiht ja API ning salvestusvõrgu kaudu jagatud
+    salvestus (VM-ide püsivad köited).
+
+* Kaks erinevat ülesannet ja kihti:
+  - Pilve halduskiht (API ja paigutus): juhib VM-ide loomist ja käivitamist
+    hüperviisoril.
+  - Rakenduse võrgukiht: veebikasutaja brauseri HTTPS-päringud liiguvad
+    läbi võrgu ja ligipääsureeglite otse VM-is töötavale rakendusele.
+
+2. PILVETEENUSE PÕHIOMADUSED (NIST SP 800-145)
+------------------------------------------------------------------------
+1. Iseteenindus: kasutaja tellib ressursid automaatselt API või portaali kaudu.
+2. Võrgu kaudu kasutamine: ligipääs standardsete, kokkulepitud liidestega.
+3. Ressursikogum: ühine füüsiline taristu teenindab mitut tarbijat.
+4. Elastsus: ressursse saab vajaduse järgi kiiresti lisada ja vabastada.
+5. Mõõdetav kasutus: ressursikasutuse arvestus, kvoodid ja arveldus.
+   (NB! Füüsiline maht ja kvoodid seavad siiski piirid.)
+
+3. VIRTUAALMASINA LOOMISE JA KÄIVITAMISE PROTSESS
+------------------------------------------------------------------------
+1. Taotlus ja õigused:
+   - Kasutaja saadab portaalist või käsurealt (CLI) taotluse pilve API-le
+     (määrab projekti, VM-i nime, vCPU/RAM mahu, tõmmise, ketta ja võrgu).
+   - Pilve API kontrollib autentimist ja õigusi (kes küsib? mida tohib teha?).
+
+2. Kvoot, vaba võimsus ja ajastamine:
+   - Kvoot: kontrollitakse, kui palju ressursse projekt tohib kasutada.
+   - Vaba võimsus: kontrollitakse, kas sobivatel hostidel on ressursse.
+   - Paigutus (ajastamine): pilve ajastaja valib hosti (nt H1, H2 või H3).
+   - NB! Kvooti mahtuv taotlus võib sobiva vaba võimsuse puudumisel ebaõnnestuda.
+   - Kolmetasandiline ajastamine:
+     Pilve ajastaja (valib VM-ile hosti)
+       -> Hosti ajastaja (jagab vCPU-le füüsilise protsessoriaja)
+         -> Külalise OS (ajastab oma lõimed vCPU-le).
+
+3. Tõmmis ja esimene käivitus:
+   - Baastõmmisest (nt Ubuntu) luuakse VM-i käivitusketas (VM salvestab
+     sinna oma muudatused; ühest tõmmisest saab luua mitu eraldi VM-i).
+   - cloud-init: teeb esmase seadistuse (hostinimi, kasutaja, SSH avalik võti).
+
+4. SALVESTUS JA VÕRK PILVES
+------------------------------------------------------------------------
+4.1. Virtuaalketta asukoht ja eluiga:
+* Kus on andmed? Hosti tõmmisefailis, kohalikul plokkseadmel või võrgu
+  kaudu kättesaadavas jagatud salvestuses.
+* Kaua need säilivad?
+  - Ajutine (ephemeral) ketas võib kaduda koos VM-i instantsiga.
+  - Püsiköide (persistent volume) säilib VM-ist sõltumatult (vastavalt
+    kustutuspoliitikale).
+* Dünaamiline maht (thin provisioning):
+  - Külalisele näidatav maht (nt 40 GiB) ja salvestis tegelikult hõivatud
+    ruum võivad erineda – ruumikasutus kasvab andmete lisamisel.
+
+4.2. Plokk-, faili- ja objektsalvestus:
+  Liides  | Kasutaja vaade              | Tüüpiline kasutus           | Näide
+  --------|-----------------------------|-----------------------------|---------------
+  Plokk   | Numbritega plokid, ketas    | Külaline loob failisüsteemi | Ceph RBD
+  Fail    | Kataloogid ja failid        | Ühine failipuu üle võrgu    | NFS, CephFS
+  Objekt  | Võti, andmed ja metaandmed  | Lugemine/kirjutamine API-ga | AWS S3, Ceph RGW
+
+  - Sama füüsiline salvestusklaster võib pakkuda mitut liidest.
+  - S3 objekti API ei anna iseenesest tavalise haagitud failisüsteemi omadusi.
+
+4.3. Faili lugemise tee jagatud salvestusest (vahemälu möödalasu korral):
+  Rakenduse read() -> Külalise tuum ja failisüsteem -> Külalise virtio-draiver
+  ja virtuaalne plokkseade -> Hosti QEMU I/O tagarakendus ja librbd ->
+  Salvestusvõrk ja Ceph RBD andmed salvestussõlmedel.
+
+4.4. Projekti virtuaalne võrk:
+* Eraldab eri klientide ja projektide liikluse ühisel füüsilisel taristul.
+* Ühe projekti VM-id võivad paikneda eri füüsilistel hostidel (nt H1 ja H2),
+  kuid suhtlevad ühise virtuaalse lüliti kaudu.
+* Välisvõrguga suhtlemiseks ja turvamiseks kasutatakse virtuaalset ruuterit,
+  NAT-i ja liiklusreegleid (IP-aadress, marsruut ja lubav reegel peavad sobima).
+
+5. KÄIDELDAVUS, VARUNDAMINE JA SKALEERIMINE
+------------------------------------------------------------------------
+* Töötava VM-i migreerimine (live migration):
+  - Üle viiakse RAM-i sisu, vCPU-de ja virtuaalseadmete olek lähtehostilt
+    sihthostile (lõpus toimub lühike ümberlülituspaus).
+  - Ketas jääb ühisesse jagatud salvestusse, mistõttu seda ei pea kopeerima.
+
+* Hosti rike ja VM-i taaskäivitamine (HA - High Availability):
+  - Kui host H1 rikki läheb, läheb töötava VM-i RAM-i olek kaduma.
+  - Halduskiht tuvastab rikke, tõkestab vana täitmise ja käivitab VM-i
+    teisel hostil (nt H2), ühendades külge sama säilinud püsiketta.
+
+* Hetktõmmis, seotud kloon ja varukoopia:
+  - Hetktõmmis (snapshot): säilitab valitud varasema oleku (võib sõltuda
+    samast salvestusest ja baasandmetest).
+  - Seotud kloon (linked clone): uus VM oma muudatustega, mis kasutab
+    ühiseid baasandmeid.
+  - Varukoopia (backup): mõeldud andmete taastamiseks ka põhisalvestuse
+    hävimise korral (töötava VM-i puhul vajab koordineeritud toimingut).
+
+* Rakenduse koopiad eri hostidel (veataluvus):
+  - Koormusjaotur (load balancer) kontrollib teenuse tervist ja suunab
+    päringud töötavatele eksemplaridele (nt H2 ja H3), kui H1 on maas.
+  - Rakenduse püsiolek / andmebaas vajab samuti eraldi veataluvust.
+  - NB! Ühine toide või võrk võib siiski peatada kõik hostid korraga.
+
+* Koormus ja elastsus:
+  - Vertikaalne skaleerimine: ühe VM-i muutmine suuremaks või väiksemaks.
+  - Horisontaalne skaleerimine: rakenduse eksemplaride arvu muutmine.
+  - Elastsus: ressursside automaatne lisamine ja vabastamine vastavalt
+    koormusele.
+
+
+6. KONTEINERID JA ORKESTREERIMINE
+------------------------------------------------------------------------
+* Virtuaalmasin vs. Linuxi konteiner:
+  - VM: igal VM-il on oma külalise OS-i tuum; töötab hüperviisori peal.
+  - Konteiner: rakendused jagavad ühist hosti Linuxi tuuma. Isolatsiooniks
+    kasutatakse tuuma nimeruume (namespaces - eraldi vaated) ja ressursipiiride
+    ning -arvestuse jaoks cgroups-i.
+  - Konteinerid võivad töötada ka virtuaalmasina sees.
+
+* Tõmmis, konteiner ja püsivad andmed:
+  - Ühest tõmmisest (kood ja sõltuvused) saab käivitada mitu konteinerit.
+  - Püsivad rakenduse andmed hoitakse eraldi püsivas köites (volume), mis
+    haagitakse konteinerisse (konteineri kustutamisel andmed säilivad).
+  - Näited: Docker ja Podman (rakenduse konteinerid), LXC (terviklik Linuxi
+    kasutajaruumi keskkond).
+
+* Konteinerite orkestreerimine (nt Kubernetes):
+  - Haldab konteinereid mitmel hostil (sõlmel): paigutab koopiad sobivatele
+    sõlmedele ja taastab automaatselt soovitud oleku (nt hoiab alati töös
+    kolm veebirakenduse koopiat).
+
+
+7. PILVE TEENUSE- JA PAIGUTUSMUDELID
+------------------------------------------------------------------------
+7.1. Teenusemudelid (halduse jaotus kliendi ja pakkuja vahel):
+  Hallatav osa              | IaaS (nt VM) | PaaS (nt App Service) | SaaS
+  --------------------------|--------------|-----------------------|--------
+  Füüsiline taristu         | Pakkuja      | Pakkuja               | Pakkuja
+  OS ja käituskeskkond      | Klient       | Pakkuja               | Pakkuja
+  Rakenduse põhikood        | Klient       | Klient                | Pakkuja
+  Oma andmed ja kasutajad   | Klient       | Klient                | Klient
+  Kliendile avatud seaded   | Klient       | Klient                | Klient
+
+  - Suurem haldusvabadus (IaaS) tähendab ka rohkem enda tehtavat haldustööd.
+
+7.2. Muud pilveteenuste vormid:
+* Hallatud andmebaas (nt Azure Database for PostgreSQL): pakkuja haldab
+  taristut ja andmebaasimootorit, klient haldab skeemi, päringuid ja ligipääsu.
+* Funktsioon teenusena (Serverless / FaaS, nt Azure Functions): sündmus
+  käivitab kliendi koodi, pakkuja korraldab käituskeskkonna.
+
+7.3. Paigutusmudelid:
+* Avalik pilv: avatud laiale kasutajaskonnale (andmed on loogiliselt eraldatud).
+* Privaatpilv: ühe organisatsiooni ainukasutuseks mõeldud taristu.
+* Kogukonnapilv: ühiste vajadustega organisatsioonide jagatud keskkond.
+* Hübriidpilv: ühendab eraldi pilvekeskkonnad andmete või rakenduste
+  teisaldamiseks.
+
+
+8. PRAKTIKUMI SEOS: AZURE VM JA ARVELDUS
+------------------------------------------------------------------------
+* Azure'i struktuur:
+  - Subscription: tellimuse ja arvelduse piir.
+  - Resource Group: seotud ressursside loogiline haldusgrupp (ei määra
+    VM-i füüsilist hosti).
+  - Ressursid: tõmmis (Image), VM-i suurus, regioon, kettad, võrguliides, VNet.
+
+* WSL 2 Windowsi virtuaalmasina sees:
+  - WSL 2 kasutab oma hallatud kerget virtuaalmasinat ja päris Linuxi tuuma.
+  - Pilve VM-i sees käitamiseks vajab see hüperviisorilt pesastatud
+    virtualiseerimise (nested virtualization) tuge.
+
+* VM-i olekud ja arvutusressursi tasu:
+  Azure'i olek          | Mida see tähendab?                        | Tasu
+  -----------------------|-------------------------------------------|------
+  Running                | Külaline töötab (ka tegevusetuna)         | Jah
+  Stopped (Allocated)    | Külaline peatatud, ressursid broneeritud  | Jah
+  Stopped (Deallocated)  | Hosti arvutusressursid on vabastatud      | Ei
+
+  - NB! RDP- või SSH-akna sulgemine jätab VM-i olekusse Running.
+  - Kettad ja osa võrguressursse (nt avalik IP) võivad maksta ka siis, kui
+    VM on olekus Stopped (Deallocated).
+
+
+9. KORDAMISKÜSIMUSED JA VASTUSED (LOENGU LÕPUST)
+------------------------------------------------------------------------
+1. Kes valib VM-ile füüsilise hosti? Kes valib VM-i sees järgmise lõime?
+   -> Füüsilise hosti valib pilve ajastaja (scheduler); VM-i sees valib
+      järgmise lõime külalise operatsioonisüsteemi ajastaja.
+
+2. H1 lülitub ootamatult välja. Milline olek võib püsikettal säilida ja
+   milline kaob?
+   -> Püsikettale salvestatud failid ja andmed säilivad; töötava VM-i RAM-i
+      sisu, vCPU-de olek ja puhvrites olnud kirjutamata andmed kaovad.
+
+3. Käivitame teise veebiserveri. Mida peab rakenduse andmete ja liiklusega
+   korraldama?
+   -> Liiklus tuleb suunata läbi koormusjaoturi (load balancer) ning
+      rakenduse püsiolek/andmebaas peab olema jagatud või sünkroonitud.
+
+4. Sulgeme RDP-akna. Millised pilveressursid jäävad alles?
+   -> Kõik ressursid jäävad alles ja VM jääb edasi olekusse Running (tasu
+      arvestamine jätkub).

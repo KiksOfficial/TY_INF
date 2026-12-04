@@ -326,4 +326,116 @@ USB kaabli pikkused
 ▪ USB 3.2 (20 Gbps) – kuni 1m (5m koos 5 jaoturiga)
 
 
+Type-C liitmik ja kaabel
+▪ Kuna senised A ja B liitmikud ei vasta enam tänapäeva seadmete ootustele töötati välja uus liitmike standard Type-C
+▪ v1.0 august 2014, v1.1 aprill 2015, v1.2 märts 2016, v1.3 juuli 2017, v1.4 märts 2019, v2.0 august 2019, v2.1 mai 2021, v2.2 oktoober 2022, v2.4 oktoober 2024. v2.5 märts 2026
+▪ Standardidokumendi nimi on USBType-C Cable and Connector Specification
+▪ Standard on täienduseks USB 2.0, USB 3.2 ja USB Power Delivery standarditele
+▪ Eesmärgid
+– Kompaktne (ainult 3mm paksune)
+– Sümmeetriline - võimalus ühendada pistik pessa mõlemat pidi
+– Elektriliselt ühilduv seniste standarditega
+– Üks liitmik kõikide seadmete ja kaablite jaoks
+– Täiendatud toitevõimalused
+– Väiksem EMI (Electromagnetic interference) ja RFI (Radio-Frequency interference) kiirgus
+– Võimalus kasutada viikusid ka muudeks funktsioonideks (Alternate Modes)
+
+
+Type-C
+▪ Type-C standard defineerib kaks uut terminit
+– Source (läte) –port, millel on CC viik läbi takisti toitesse sillatud ja edastab voolu
+VBUS viigule.
+– Sink (neel) –port, millel on CC viik läbi takisti „maha“ sillatud ja tarbib voolu VBUS
+viigult.
+
+
+Type-C kablite tüübid
+▪ USB Full-Featured Type-C kaablid ja liitmikud–Need on kaablid ja liitmikud, mis toetavad USB 2.0 ja USB 3.x andmeühendusi ning sisaldavad CC ja SBU ühendusi. Sellised kaablid on elektrooniliselt markeeritud (Electronically Marked Cable - EMCA).
+▪ USB 2.0 Type-C kaablid ja liitmikud–Need on sellised Type-C kaablid ja liitmikud, mis toetavad ainult USB 2.0 andmeühendusi ja sisaldavad ainult USB 2.0 viike.
+▪ USB Type-C Power-Only kaablid ja liitmikud –Need on sellised Type-C kaablid ja
+liitmikud, mis sisaldavad ainult CC, VBUS ja GND ühendusi.
+▪ Passiiv ja aktiivkaablid
+– Kaabel on passiivne kui see ei modifitseeri USB andmesignaale.
+– Kaabel on aktiivne kui see modifitseerib USB andmesignaale (näiteks optiline- või pikk võimendiga
+kaabel).
+– Aktiivseteks loetakse ka kõiki Type-C alternatiivrežiime kasutavaid üleminekuadaptereid.
+▪ NB! Type-C standard keelab igasugused kaablid, mille ühes otsas on Type-C pesa ja teises
+mõni varasem pistik või pesa.
+
+
+Electronically Marked Cable Assembly
+(EMCA)
+▪ Elekrooniliselt markeeritud
+Type-C kaabel on selline
+kaabel, mis annab seadmetele
+teada kaabli karakteristikud.
+▪ Selleks on kaabli pistiku(te)
+sisse paigutatud USB PD
+kontrolleri kiibid.
+▪ Need kiibid saavad toite
+enamasti VCONN ühenduse pealt
+(2,7 –5,5 V kuni 1 W).
+
+
+Electronically Marked Cable Assembly
+(EMCA)
+Edastatavad andmed:
+▪ VBUS ühenduse maks. lubatud voolutugevus
+▪ Kaabli pikkus
+▪ Kaabli tüüp: Passiiv või Aktiiv
+▪ Pistikute tüübid: Type-C, Type-A jne.
+▪ EMCA kontrollerite arv: 1 või 2
+▪ USB tüüp: USB 2.0, USB 3.2 Gen1 või Gen2
+▪ EMCA Vendor ja Product ID
+▪ Alternatiivrežiimide tugi
+EMCA on vajalik kui:
+▪ VBUS vool on suurem kui 3A
+▪ USB 3.2 Gen 1 või Gen 2 on vajalikud
+▪ Alternatiivrežiimid on vajalikud
+
+
+Ühenduse konfigureerimise protsess
+▪ Koosneb järgnevatest tegevustest
+– Source-to-Sink ühenduse ja lahti ühenduse tuvastamine
+– Pistiku suuna ja kaabli pööramise tuvastamine
+– Esialgne toite (Source-to-Sink) tuvastamine ja andmeühenduse (Host-to-Device)
+kokku leppimine
+– Tuvastamine, kas kaabel vajab VCONN toidet
+– USB Type-C VBUS lubatud voolutugevuse tuvastamine
+– USB Power-Delivery kommunikatsioon
+– Lisafunktsioonide tuvastamine ja konfigureerimine
+
+
+• Läte lülitab peale neelu tuvastamist kasutamata CC ühenduse ümber
+VCONN toiteks.
+• VCONN toitepinge on vahemikus 3 –5,5 V ja tarbida võib kuni 1W.
+
+
+Type-C Alternate Modes
+▪ Type-C ühenduse kaudu on võimalik lisaks USB signaalidele edastada ka muid ühendusi näiteks DisplayPort, Thunderbolt vms.
+▪ Neid muid võimekusi lisaks USB’lenimetatakse alternatiivmoodideks ehk
+Alternate Modes.
+▪ Kõik hostid ja seadmed (väljaarvatud laadijad), mille küljes on Type-C pesa peavad
+olema minimaalselt USB 2.0 suhtlusvõimelised
+▪ Kui host või seade toetab alternatiivmoode, siis peab
+– See kasutama USB Power Delivery Structured Vendor Defined Messages sõnumeid
+alternatiivmoodide tuvastamiseks ja konfigureerimiseks.
+– Kui seade lisaks USB funktsionaalsusi ei oma, siis peab see minimaalselt vastama USB
+Billboard Device Class spetsifikatsioonile, et ennast identifitseerida.
+▪ Alternatiivmoodid ei kandu üle USB jaoturite (Hubs), neid saab kasutada ainult
+otseühenduste korral.
+▪ Seadmed, mis näevad välja nagu jaoturid, aga pakuvad ka alte
+
+
+Analog Audio Adapter Accessory Mode
+▪ Saab multipleksida neli analoog heli signaali USB Type-C ühenduse
+viikude külge.
+▪ Neli analoog audio signaali on samad, mis traditsioonilise 3,5 mm
+pulkpistiku puhul.
+▪ Standard lubab ka 500mA toite helisüsteemist tagasi.
+▪ USB host, mis on Analog Audio Adapter Accessory Mode võimeline,
+peab toetama ka USB Type-C Digital Audio (TCDA) standardit.
+
+
+
 
