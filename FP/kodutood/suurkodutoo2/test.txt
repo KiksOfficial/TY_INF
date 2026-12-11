@@ -1,8 +1,20 @@
+y = x;
 
-import System.File.ReadWrite
+liidaRek = λn m. cond (iszero n) m (liidaRek (sub n 1) (add m 1));
+kordaChurch = λn m. λf x. n (m f) x;
+kaks = λf x. f (f x);
+kolm = λf x. f (f (f x));
+liidaChurch = λn m. λf x. n f (m f x);
+arvKolm = sub (add (mul 2 2) 3) 4;
+dbl = \x. add x x;
 
-loefailist : String -> IO ()
-loefailist failinimi = do file <- readFile failinimi
-                          case file of
-                              Right content => printLn (content)
-                              Left err => printLn err
+
+naide1 = y;
+naide2 = dbl (dbl 2);
+naide3 = cond (iszero arvKolm) (add arvKolm arvKolm) arvKolm;
+naide4 = liidaChurch kaks kolm;
+naide5 = kordaChurch kaks kolm;
+naide6 = liidaRek 4 5;
+naide7 = (\x. (\y x. y) x) 3 4;
+
+main = naide6;

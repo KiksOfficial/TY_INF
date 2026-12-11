@@ -82,3 +82,7 @@
       unikaalset infot.
     * See näitas, et väikese Flash-puhvri abil saab hoida magnetketta
       enamiku ajast väljalülitatuna.
+
+HDD disk on K
+magnetandmekandja K
+optiline C

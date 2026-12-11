@@ -1,0 +1,120 @@
+Mobiilsed operatsioonisüsteemid
+LTAT.06.001 · Loeng 15 · Artjom Lind · 11.12.2026
+
+Kuidas saab lukus telefon uue sõnumi kätte? Google’i teenustega Android-telefonis saavad rakendused kasutada ühist tõuketeadete ühendust. Telefoni teavituste taristu saab kuvada uue sõnumi teavituse ka siis, kui vestlusaken on suletud ja sõnumirakenduse protsess on lõpetatud. Vestluse avamisel saab Android vajaduse korral rakendusele uue protsessi luua.
+
+1. Pilveteenused ja praktikumi virtuaalmasin
+
+Virtuaalmasin (VM)
+  Hüperviisor pakub virtuaalset riistvara. Igal VM-il on oma külalisoperatsioonisüsteemi tuum.
+
+Linuxi konteiner
+  Rakendusel on oma käituskeskkond ja teegid, kuid konteinerid jagavad hosti tuuma. Nimeruumid eraldavad protsesside vaate süsteemile. cgroups võimaldab ressursikasutust arvestada ja piirata. Konteinerid võivad töötada ka VM-is.
+
+Tõmmis
+  Sisaldab koodi ja sõltuvusi. Samast tõmmisest saab käivitada mitu konteinerit.
+
+Püsiv köide
+  Konteineri eemaldamisel kaob selle kirjutatav kiht. Kui andmed peavad säilima, tuleb need kirjutada näiteks külge haagitud köitele ja säilitada ka köide ise.
+
+Mitu hosti. Kui veebirakendusel peab olema kolm koopiat ja üks sõlm langeb välja, püüab orkestreerija taastada soovitud koopiate arvu. Orkestreerija valib paigutuse, sõlme käituskeskkond käivitab protsessid. Asenduskoopia vajab võrguühendust ja ligipääsu andmetele.
+
+Teenusemudel määrab tööjaotuse. Ka hallatud teenuse puhul vastutab klient oma andmete ja ligipääsu eest.
+
+IaaS
+  Mida klient saab?: Virtuaalmasina
+  Mida klient veebilehe puhul haldab?: Külalise OS-i, veebiserverit, rakenduse koodi ja andmeid
+
+PaaS
+  Mida klient saab?: Rakenduse käitusplatvormi
+  Mida klient veebilehe puhul haldab?: Platvormile sobivat koodi, seadistust ja andmeid
+
+SaaS
+  Mida klient saab?: Valmis rakenduse
+  Mida klient veebilehe puhul haldab?: Sisu, kasutajaid ja lubatud seadeid
+
+Hallatud andmebaasis haldab pakkuja andmebaasimootorit, klient skeemi ja päringuid. Funktsiooniteenuses käivitab sündmus kliendi koodi pakkuja keskkonnas.
+
+Paigutusmudel kirjeldab, kelle kasutuses taristu on. Avalik pilv teenindab laia kliendiringi, kliendi andmed võivad olla privaatsed. Privaatpilv on ühe organisatsiooni ainukasutuses. Kogukonnapilve jagavad ühiste vajadustega organisatsioonid. Hübriidpilves on eraldi pilved ühendatud andmete või rakenduste teisaldamiseks. Näiteks võib privaatpilv pakkuda IaaS-i.
+
+Azure’i praktikum. VM, ketas, võrguliides ja virtuaalvõrk on eraldi ressursid, mida saab koondada ressursirühma (Resource Group). RDP või SSH kaudu ühendutakse külalisoperatsioonisüsteemi teenusega. Windowsi VM-is kasutab WSL 2 Linuxi tuumaga hallatud VM-i ning vajab pesastatud virtualiseerimise tuge.
+
+RDP-akna sulgemine
+  VM jääb tööle ja tasu arvestus jätkub.
+
+Running või Stopped (Allocated)
+  Arvutusressurss on endiselt eraldatud ja selle eest arvestatakse tasu.
+
+Stopped (Deallocated)
+  Arvutusressurss on vabastatud. Kettad ja muud säilivad ressursid võivad endiselt maksta.
+
+2. Miks telefon taustatööd piirab?
+
+Juba Psion Series 5 (1997, EPOC32, ARM, 4 või 8 MB RAM-i) pidi akutoitel käitama kasutajaliidest ja rakendusi. Nokia 9210 (2001, Symbian) ühendas telefoniside, multitegumtöö ja kolmandate osapoolte rakendused. iPhone (2007) tõi esile puutepõhise kasutuse. App Store ning Android 1.0, G1 ja Android Market (2008) andsid arendajatele ühised levituskanalid. Platvorm pakub rakendustele liideseid ja piirab nende ressursikasutust.
+
+Telefonis tuleb korraga arvestada aku, soojuseralduse, mälu ja katkendliku võrguühendusega. Kui kolm edasilükatavat tööd äratavad seadme eri aegadel, katkeb puhkeaeg korduvalt. Tööde koondamine samasse ajavahemikku võimaldab protsessoril ja raadiol kauem järjest puhata. Ekraani väljalülitamine üksi ei taga protsessori und. Ka töötavas seadmes võib üksik lõim olla sündmuse ootel blokeeritud.
+
+3. Androidi kihid ja rakenduse eluiga
+
+Rakendused
+  Kasutajaliides ja rakenduse enda töö
+
+Androidi raamistik ja süsteemiteenused
+  Komponentide elutsükkel, taustatöö reeglid, teavitused ja õigused
+
+ART ja natiivteegid
+  Rakenduse koodi käitamine ja seda toetavad teegid
+
+HAL
+  Ühtsed liidesed riistvarale
+
+Linuxi tuum
+  Lõimed, virtuaalmälu, draiverid ja energiahalduse mehhanismid
+
+Riistvara ja püsivara
+  Protsessor, mälu, modem ja muud seadmed
+
+Rakendus hõlmab paigaldatud koodi, ressursse ja andmeid. Komponent täidab rakenduses kindlat rolli. Näiteks Activity korraldab kasutajaliidest ning Service kindlat tööd. Protsess on käituv Linuxi keskkond oma PID-i, aadressiruumi ja lõimedega. Tavaliselt käivitub rakendus oma protsessis, kuid üks rakendus võib kasutada ka mitut protsessi.
+
+Näide. Kasutaja lahkub vestlusest. Activity kaob ekraanilt, kuid protsess võib jääda mällu, et tagasipöördumine oleks kiirem. Mälusurve korral võib Android protsessi lõpetada. Siis kaob selle RAM-is olnud olek, kuid rakendus jääb paigaldatuks. Järgmisel avamisel saab rakendus uues protsessis taastada vestluse salvestatud oleku ja kohalike andmete põhjal. Activity nähtavus kirjeldab kasutajaliidest. Linuxi lõime olekud R ja S kirjeldavad seda, kas lõim töötab või on töövalmis (R) või ootab katkestatavas unes (S).
+
+Kuidas mälu vabastatakse? Muutmata failipõhise mälulehe saab vabastada ja hiljem failist uuesti laadida. zRAM hoiab lehekülgi tihendatult RAM-is asuvas vahetusruumis. Süsteem võib ka protsessi selle olulisust arvestades lõpetada. Prügikoristus tegutseb protsessi sees ja vabastab kasutamata objekte.
+
+4. Taustatöö, Doze ja sõnumi saabumine
+
+Kasutaja tegutseb nähtavas rakenduses
+  Sobiv lahendus: Tagasikutse, töölõim või korutiin
+  Oluline piirang: Pikk töö peab jätma kasutajaliidese reageerimisvõimeliseks.
+
+Fotode sünkroonimine võib oodata
+  Sobiv lahendus: Ajastatud töö, näiteks WorkManager
+  Oluline piirang: Käivitusaeg sõltub tingimustest ja süsteemi piirangutest.
+
+Muusika peab pärast vaatest lahkumist edasi mängima
+  Sobiv lahendus: Esiplaaniteenus
+  Oluline piirang: Kasutajale kuvatakse teavitus. Käivitamisele ja tööle kehtivad piirangud.
+
+Service’i käivitamine ei loo automaatselt töölõime. Eraldi lõime loomine omakorda ei anna rakendusele õigust piiramatult taustal töötada.
+
+Doze. Kui laadijast lahti ühendatud telefon on pikemat aega kasutamata ja ekraan väljas, võib Android lükata võrgutöö, sünkroonimise ja ajastatud tööd edasi. Süsteemi valitud hooldusakendes saab osa ootel töid jätkuda. Kiireloomuliste teadete ja teatud lubatud tegevuste jaoks on erandid.
+
+Ühe sõnumi teekond Google’i teenustega Android-telefonis
+
+1. Rakenduse server saadab teate Firebase Cloud Messagingule (FCM).
+2. Teade jõuab IP-võrgu kaudu telefoni. Mitme rakenduse teenindamiseks kasutatakse jagatud ühendust, mis vähendab vajadust hoida iga rakenduse jaoks eraldi ühendust.
+3. Loengu näites kuvab telefoni teavituste taristu lubatud teavituse. Vestlusaken jääb suletuks. Rakenduse koodi käivitumine sõltub teate liigist ja süsteemi reeglitest.
+4. Kasutaja puudutab teavitust. Android kasutab säilinud protsessi või loob uue. Rakendus taastab vestluse vaate ning laadib vajaduse korral serverist sõnumid.
+
+5. Kontrolli ennast
+
+Rakendus on RAM-is. Kas selle lõimed peavad töötama?
+  Ei. Protsess võib olla mälus, kuigi selle lõimed ootavad ega kasuta parasjagu protsessoriaega.
+
+Miks võib fotode taustasünkroonimine oodata?
+  Töö on edasilükatav. Android saab arvestada võrgu kättesaadavusega ja koondada töö hooldusaknasse, et vähendada ärkamisi.
+
+Kuidas ilmub teavitus avatud vestlusaknata?
+  FCM-i jagatud ühendus toob teate seadmesse ja teavituste taristu saab selle kuvada.
+
+Kuidas avaneb tuttav vestlus uues protsessis?
+  Rakendus taastab kasutajaliidese salvestatud oleku ja püsivate andmete põhjal ning laadib vajaduse korral puuduvad sõnumid.

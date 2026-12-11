@@ -1,0 +1,103 @@
+Näide: Listid, mis tunnevad oma ülemist raja
+
+Definitsioon üsna lihtne.
+
+data BList : Nat -> Type where
+    Nil : BList 0
+    (::) : (n:Nat) -> {m:Nat} -> BList m -> BList (maks n m)
+
+testblist : BList 3
+testblist = [1,2,3,2,2,3]
+
+
+Funktsioonid keerukamad, kui listidel, aga tehtavad.
+
+Main> makeBList 10
+[10, 9, 8, 7, 6, 5, 4, 3, 2, 1]
+Main> revBList (makeBList 10)
+[1, 2, 3, 4, 5, 6, 7, 8, 9, 10]
+
+
+... aga arvutamise kiirus väga aeglane
+
+Main> :exec time $ sumBList $ revBList (makeBList 2000)
+duration: 6.724873000s
+Main> :exec time $ sumList $ revList (makeList 2000)
+duration: 0.009214000s
+
+Lahendus: märgendame väärtused, mida vaja vaid tüübikontrolliks.
+
+data BList0 : Nat -> Type where
+    Nil : BList0 0
+    (::) : (n:Nat) -> {0 m:Nat} -> BList0 m -> BList0 (maks n m)
+
+testblist0 : BList0 3
+testblist0 = [1,2,3,2,2,3]
+
+
+Kompileerimisel asendatakse märgendatud parameetrid ()-ga.
+
+
+... nüüd arvutamise kiirus väga kiire
+
+Main> :exec time $ sumBList $ revBList (makeBList 2000)
+duration: 6.724873000s
+
+Main> :exec time $ sumList $ revList (makeList 2000)
+duration: 0.009214000s
+
+Main> :exec time $ sumBList0 $ revBList0 (makeBList0 2000)
+duration: 0.007729000s
+
+
+* Null arvuga muutujate ei tohi/saa "kasutada".
+
+* S.t. seda saab kasutada vaid argumendis null arvuga parameetrile.
+
+* Programm peab töötama, kui kõik null-muutujad asendada ()-ga.
+
+Näide:
+test0 : (0 _ : Int) -> Int
+test0 x =
+  let 0 y = x + 10 in
+  100
+
+NB! Implitsiitsed (tüübi)parameetrid on vaikimisi arvuga null.
+Näiteks a tüübis a -> a.
+
+
+* Null arvuga muutujate ei tohi/saa "kasutada".
+
+* S.t. seda saab kasutada vaid argumendis null arvuga parameetrile.
+
+* Programm peab töötama, kui kõik null-muutujad asendada ()-ga.
+
+Näide:
+test0 : (0 _ : Int) -> Int
+test0 x =
+  let 0 y = x + 10 in
+  100
+
+NB! Implitsiitsed (tüübi)parameetrid on vaikimisi arvuga null.
+Näiteks a tüübis a -> a.
+
+
+* Suva arvuga muutujat saab suvaline arv kordi kasutada.
+
+* S.h. null või üks parameetri argumendina.
+
+* Suva arvuga argumentide puhul on ka tagastusväärtus suva-arvuga.
+
+Näide:
+tests : Int -> Int
+tests x =
+  let y = test0 x in
+  let z = test1 x in
+  z + z
+
+3 voimalikku olekut - 0, 1 v mitu/suva
+Arve saab kirjutada let muutaja v func tyybi parameetri ette
+nt. (1 x : Int) -> Bool
+let'i muutuja arvu proovib idris tuletada
+vaikimisi on arvuks suva
+Arvud on aind vahend . API looja vastutab turvalisuse eest

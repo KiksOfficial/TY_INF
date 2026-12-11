@@ -1,0 +1,22 @@
+Lugupeetud CGI Eesti esindaja
+
+Soovin kandideerida CGI Eesti suvepraktikale tarkvaraarendajana Tartu tiimis. Kandideerin, sest soovin saada kogemust, kuidas valmib päris tarkvaralahendus alates lähteülesandest kuni kliendile esitletava prototüübini, ja see on midagi, mida ülikooli õpingud ei pruugi pakkuda. Mulle meeldib, et CGI praktikal ehitatakse otsast lõpuni päris lahendus kliendile, näiteks Tartus metsa eraldiste piiride genereerimine, ja just selles tahan osaleda.
+
+Õpin Tartu Ülikoolis informaatika esimese aasta tudengina ning olen läbinud ained Arvuti arhitektuur ja riistvara, Programmeerimine 1, Operatsioonisüsteemid ja Funktsionaalne programmeerimine. Operatsioonisüsteemide ning riistvara ainetest sain arusaama, kuidas programmid arvuti sees päriselt töötavad.
+
+Programmeerimiskogemust olen saanud C, Rusti ja Pythoniga. Seni suurima isikliku projektina olen Rustiga loonud Linuxi paketihalduri, mis on sarnane apt'i, pacmani ja dnf'iga. Programm leiab paigaldatava paketi sõltuvused, salvestab need hashmap'i, laeb paketid paralleelselt alla, verifitseerib need GPG abil ning paigaldab süsteemi. Lisaks olen C õppimiseks kirjutanud väiksemaid programme, näiteks lihtsa HTTP-serveri.
+
+Kuulutuses tõite välja, et praktikal töötatakse 5-liikmelistes tiimides, kus meeskond ise otsustab töökorralduse ja rollijaotuse. See ongi see, mis mind kõige rohkem köidab. Viimane tiimitöö kogemus oli ülikooli aines Sissejuhatus erialasse, kus lõime meeskonnaga veebilehe. Minu peamine roll oli veebilehe esiosa loomine HTML-i, CSS-i ja JavaScriptiga.
+
+Tean, et tarkvaraarenduses on suhtlust vähemalt sama palju kui kirjutamist, ja ootan huviga võimalust proovida ka analüütiku, testija ja projektijuhi rolli, mitte ainult arendaja oma.
+
+Samuti pakub mulle huvi agiilne töömeetod: sprindid, stand-up'id ja retrod. Soovin õppida, kuidas anda realistlikke ajahinnanguid, otsustada skoobi üle ja kaitsta oma valikuid kliendi ees. Olen valmis uusi tehnoloogiaid kiiresti õppima ning küsima abi, kui jään hätta.
+
+Minu suurim tugevus on järjekindlus. Kui puutun kokku keerulise probleemiga, ei anna ma sellele kiiresti alla, vaid proovin erinevaid lahendusi ka mitme tunni jooksul, kuni leian põhjuse. Samas pean tiimis oluliseks ka õigel hetkel abi küsida.
+
+Usun, et saan tiimile pakkuda motiveeritust, korrektset tööeetikat ja valmisolekut panustada ühise eesmärgi nimel. Teadsin juba enne kandideerimist, et suur osa varasemate aastate praktikantidest töötab täna CGI meeskondades. See näitab, et praktika on tõeline algus karjäärile, ja ootan võimalust panustada tiimi ühisesse tulemusse.
+
+Olen valmis vastama lisaküsimustele Teile sobival ajal e-posti aadressil marcusariston@gmail.com või telefonil 5371 9251.
+
+Lugupidamisega
+Marcus Ariston Kikerpill

@@ -35,15 +35,20 @@ import Data.Vect
 -- bb
 -- aa
 
-loop : List String -> IO ()
-loop acc = do
-  line <- getLine
-  if line == ""
-    then putStrLn "\nTagurpidi tekst:" >> traverse_ putStrLn acc
-    else loop (line :: acc)
+
 
 prod : IO ()
-prod = loop []
+prod = g []
+  where 
+    h : List String -> IO ()
+    h [] = pure()
+    h (x::xs) = do
+      putStrLn x
+      h xs
+    g : List String -> IO ()
+    g xs = do
+      l <- getLine
+      if l == "" then h xs else g (l::xs)
 
 -- Ülesanne 4
 
@@ -80,7 +85,7 @@ sepBy_rhs_3 : Vect (mult len 2) a
 -- Kirjuta funktsioonid addAt ja removeFrom, mis lisavad ja eemaldavad
 -- vektorist elemendi antud indeksil.
 
-addAt : (k:Nat) -> a -> Vect (k+n) a -> Vect (k+1+n) a
+addAt : (k : Nat) -> a -> Vect (k + n) a -> Vect (k + 1 + n) a
 addAt 0 x xs = x :: xs
 addAt (S k) x (y :: xs) = y :: addAt k x xs
 

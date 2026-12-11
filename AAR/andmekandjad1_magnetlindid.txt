@@ -104,3 +104,28 @@ Peamised andmekandjate tüübid:
     * Suured, turvalised ja kiired andmemassiivid (RAID) serverites.
     * Vahepuhver andmete töötlemise ajaks.
     * Andmevarundus (backup).
+
+CPU ja andmekandja vaheline suhtlus toimub labi kontrolleri 
+CPU andmekandjat ennast ei nae
+
+jarjestik I/O - andmeplokid asuvad yksteise jarel nagu char x[256]?
+juhuslik I/O - Loeb väikeseid andmeplokke suvalistest kohtadest (nt OS-i käivitamine, andmebaasid, mängude laadimine).
+
+
+NVDIMM
+
+Problem
+Storage Class Memory (NVDIMM-N) performance is not optimal in block mode (software overhead)
+
+Opportunity
+Utilize NVDIMM-N in byte-addressable (DAX) mode to achieve full performance potential
+
+Approach
+Memory-Map files on DirectAccess (DAX) volumes
+NVDIMM-N supported in WS 2016
+Exposes Block Interface (like a Disk), as well as byte-addressability option (DAX Volume)
+
+
+Maggnetlintidele saab stx palju andmeid salvestada
+Magnetlint koige odavam GB/hind ning ei vaja energiat andmete sailitamiseks
+
