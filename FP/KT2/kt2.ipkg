@@ -1,3 +1,4 @@
 package kt2
 
-modules = KT2, Kt2_a
+depends = random
+modules = KT2, Kt2_a, Kt2_test, Kt2_test1, Kt2_test3, Kt_test2, Kt2_test4, Kt2_test5, Kt2_test6, Kt2_test7, Kt2_test8

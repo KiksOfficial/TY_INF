@@ -57,9 +57,9 @@ f 0 = 0
 f (S k) = S (k*2)
 
 sepBy : {n : Nat} -> Vect n a -> a -> Vect (f n) a
-sepBy [] _ = []
-sepBy [y] _ = [y]
-sepBy (y :: z :: xs) sep = y :: sep :: sepBy (z :: xs) sep
+sepBy [] x = []
+sepBy (y :: z ::  xs) x = y :: x :: sepBy (z :: xs) x
+sepBy [x] _=  [x]
 
 {-0 a : Type
    y : a
@@ -77,7 +77,7 @@ sepBy_rhs_3 : Vect (mult len 2) a
 -- Näiteks:
 -- sepBy [1,2,3] 0 == [1,0,2,0,3]
 -- sepBy ["a","b","c","d"] "-" == ["a", "-", "b", "-", "c", "-", "d"]
--- sepBy [] 42 == []
+-- sepBy [] 42 == []sepBy [1,2,3] 0 == [1,0,2,0,3]
 
 
 -- Ülesanne 5

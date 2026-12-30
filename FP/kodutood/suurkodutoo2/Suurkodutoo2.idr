@@ -1,5 +1,8 @@
 module Suurkodutoo2
 
+
+--rlwrap idris2 -p contrib Suurkodutoo2.idr
+
 import Data.List
 import Data.Maybe
 import Data.String
@@ -15,11 +18,11 @@ konstandid : List String
 konstandid = words "add sub mul iszero true false cond nil cons tl hd null Y"
 
 nimi : Parser String
-nimi = lexeme $ do
+nimi = lexeme (do
   s <- takeWhile1 (\c => isAlphaNum c && c /= 'λ')
   case unpack s of
     c :: _ => if isAlpha c then pure s else empty
-    [] => empty
+    [] => empty)
 
 muutuja_nimi : Parser String
 muutuja_nimi = do
@@ -40,12 +43,12 @@ mutual
 
   rakendus : Parser Term
   rakendus = do
-    f <- aatom
-    args <- many aatom
+    f <- termi_osa
+    args <- many termi_osa
     pure (foldl App f args)
 
-  aatom : Parser Term
-  aatom = sulgudes <|> (Arv <$> lexeme integer) <|> nimeTerm
+  termi_osa : Parser Term
+  termi_osa = sulgudes <|> (Arv <$> lexeme integer) <|> nime_term
     where
       sulgudes : Parser Term
       sulgudes = do
@@ -53,8 +56,8 @@ mutual
         t <- term
         _ <- token ")"
         pure t
-      nimeTerm : Parser Term
-      nimeTerm = do
+      nime_term : Parser Term
+      nime_term = do
         x <- nimi
         pure (if elem x konstandid then K x else Var x)
 
@@ -82,13 +85,12 @@ vabad (Lam x b) = filter (/= x) (vabad b)
 vabad (App f a) = nub (vabad f ++ vabad a)
 vabad _ = []
 
-varske : String -> List String -> Nat -> String
-varske algus kasutusel n =
+uus_nimi : String -> List String -> Nat -> String
+uus_nimi algus kasutusel n =
   let nimi = algus ++ show n in
-  if elem nimi kasutusel then varske algus kasutusel (S n) else nimi
+  if elem nimi kasutusel then uus_nimi algus kasutusel (S n) else nimi
 
--- Asendame korraga. Sideparameeter varjab samanimelise definitsiooni.
--- Kui keha sisse toodav vaba nimi kattub parameetriga, nimetame parameetri ümber.
+--asendab vabad muutujad termus
 asenda : Defs -> Term -> Term
 asenda ds (Var x) = fromMaybe (Var x) (lookup x ds)
 asenda ds (App f a) = App (asenda ds f) (asenda ds a)
@@ -97,16 +99,17 @@ asenda ds (Lam x b) =
       alles = filter (\p => fst p /= x && elem (fst p) fv) ds
       lisatud = concatMap (vabad . snd) alles in
   if elem x lisatud
-     then let y = varske x (fv ++ lisatud ++ map fst ds) 1 in
+     then let y = uus_nimi x (fv ++ lisatud ++ map fst ds) 1 in
           Lam y (asenda ((x, Var y) :: alles) b)
      else Lam x (asenda alles b)
 asenda _ t = t
 
+--func -> lambda
 laienda : Defs -> List String -> String -> Either String Term
 laienda ds tee x =
   if elem x tee then Left ("Vastastikune rekursioon: " ++ x)
   else case lookup x ds of
-    Nothing => Left ("Definitsioon puudub: " ++ x)
+    Nothing => Left ("Def. puudub: " ++ x)
     Just rhs => do
       let b = if elem x (vabad rhs) then App (K "Y") (Lam x rhs) else rhs
       let nimed = map fst ds
@@ -117,9 +120,9 @@ laienda ds tee x =
 algterm : Defs -> Either String Term
 algterm ds =
   let xs = map fst ds in
-  if xs == nub xs then laienda ds [] "main" else Left "Korduv definitsioon."
+  if xs == nub xs then laienda ds [] "main" else Left "Korduv def."
 
--- Üks beeta- või delta-reduktsioon termi juures.
+-- beeta/delta reduktsioon valimine solm
 juur : Term -> Maybe Term
 juur (App (Lam x b) a) = Just (asenda [(x, a)] b)
 juur (App (K "Y") f) = Just (App f (App (K "Y") f))
@@ -133,6 +136,7 @@ juur (App (K "hd") (App (App (K "cons") h) _)) = Just h
 juur (App (K "tl") (App (App (K "cons") _) t)) = Just t
 juur (App (K "null") (K "nil")) = Just (K "true")
 juur (App (K "null") (App (App (K "cons") _) _)) = Just (K "false")
+juur (App (K "tl") (K "nil")) = Just (K "nil")
 juur _ = Nothing
 
 data Jarjekord = Normaal | Aplikatiiv
@@ -176,11 +180,11 @@ redutseeri j koik piir n t = do
               else redutseeri j koik piir (S n) u
 
 kasutus : String
-kasutus = "lambda [normal|applicative] [steps] [limit N] fail.lam"
+kasutus = "kaivita default [norm|app] [steps] [limit N] fail.lam"
 
 kaivita : Jarjekord -> Bool -> Maybe Nat -> List String -> IO ()
-kaivita j k p ("normal" :: xs) = kaivita Normaal k p xs
-kaivita j k p ("applicative" :: xs) = kaivita Aplikatiiv k p xs
+kaivita j k p ("norm" :: xs) = kaivita Normaal k p xs
+kaivita j k p ("app" :: xs) = kaivita Aplikatiiv k p xs
 kaivita j k p ("steps" :: xs) = kaivita j True p xs
 kaivita j k p ("limit" :: s :: xs) =
   case parse (natural <* eos) s of
@@ -192,9 +196,5 @@ kaivita j k p [path] = do
   Right t <- pure (algterm ds) | Left err => die err
   redutseeri j k p 0 t
 kaivita _ _ _ _ = die kasutus
-
-loeFail : String -> IO ()
-main : IO ()
-main = do
-  _ :: args <- getArgs | [] => die kasutus
-  kaivita Normaal False Nothing args
+-- :exec kaivita Normaal True  Nothing ["test.txt"]
+-- :exec kaivita Normaal False Nothing ["steps", "limit", "20", "test.txt"]

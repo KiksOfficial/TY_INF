@@ -1,77 +1,79 @@
 module KT2
 
-import Data.IOArray
+import System.Random
 import Data.String
 import Data.Vect
 
 
 -- Ülesanne 1
 
--- Kirjuta funktsioonid addAt ja removeFrom, mis lisavad ja eemaldavad
--- vektorist elemendi antud indeksil.
+-- Kirjuta funktsioon flatten, mis lamendab vektorite-vektori vektoriks.
 
-addAt : (k:Nat) -> a -> Vect (k+n) a -> Vect (k+1+n) a
-addAt 0 x xs = x :: xs
-addAt (S n) el (x::xs) = x :: addAt n el xs
+flatten : Vect n (Vect m a) -> Vect (n*m) a
 
-removeFrom : (k:Nat) -> Vect (k+1+n) a -> Vect (k+n) a
-removeFrom Z (x::xs) = xs
-removeFrom (S n) (x::xs) = x :: removeFrom n xs
 
 -- Näiteks:
--- Main> addAt 4 'x' ['a', 'b', 'c', 'd', 'e']
--- ['a', 'b', 'c', 'd', 'x', 'e']
--- Main> addAt 0 'x' ['a', 'b', 'c', 'd', 'e']
--- ['x', 'a', 'b', 'c', 'd', 'e']    
--- Main> removeFrom 3  ['a', 'b', 'c', 'd', 'e']
--- ['a', 'b', 'c', 'e']
--- Main> removeFrom 1  ['a', 'b', 'c', 'd', 'e']
--- ['a', 'c', 'd', 'e']
+-- Main> flatten [[1,2,3], [4,5,6], [7,8,9]]
+-- [1, 2, 3, 4, 5, 6, 7, 8, 9]
+-- Main> flatten [[1], [2], [3]]
+-- [1, 2, 3]
+-- Main> flatten [[], [], [], []]
+-- []
+-- Main> flatten []
+-- []
+
+
 
 -- Ülesanne 2
 
--- Vaadake etteantud koodi ja defineerige järgnevad 
--- lineaarsete tüüpidega funktsioonid.
+-- Vaadake etteantud koodi ja defineerige funktsioon flattenL,
+-- mis lamendab lineaarsete listide lineaarse listi lineaarseks listiks. 
 
 -- etteantud kood:
-add : (1 _ : Nat) -> (1 _: Nat) -> Nat
-add x 0 = x
-add 0 (S k) = S k
-add (S j) (S k) = 2+j+k
- 
-mul : (1 _ : Nat) -> (1 _: Nat) -> Nat
-mul 0 0 = 0
-mul (S k) 0 = 0
-mul 0 (S k) = 0
-mul (S j) (S k) = (S j)*(S k)
-
 namespace Lin
     public export
     data List : Type -> Type where
         Nil  : Lin.List a
         (::) : (1 _ : a) -> (1 _ : Lin.List a) -> Lin.List a
- 
--- a) seqL -- rakendab funktsioonid järjest
-seqL : (1 _: Lin.List ((1 _ : a) -> a)) -> (1 _: a) -> a
-seqL [] x = x
-seqL (y :: z) x = seqL z (y x)
-
- 
--- Näited:
--- Main> seqL [add 1, add 2] 0
--- 3
--- Main> seqL [add 3, mul 0, add 4] 0
--- 4
- 
---  b) mapL -- foldr, kus akumulaator ja list on lineaarsed
-foldLl : ((1 _ : a) -> (1 _ : b) -> a) -> (1 _ : Lin.List b) -> a -> a
-foldLl f [] y = y
-foldLl f (x::xs) y = f (foldLl f xs y) x
+    export
+    Eq a => Eq (Lin.List a) where
+        Nil      == Nil       = True
+        (x :: xs) == (y :: ys) = x == y && xs == ys
+        _        == _         = False
 
 -- Näited:
--- Main> foldLl (\ x, y => mul x y) [2,0] 1
--- 0
--- Main> foldLl (\ x, y => mul x y) [2,5] 1
--- 10
---
+-- Main> flattenL [[1,2,3],[],[4,5],[6]]
+-- [1, 2, 3, 4, 5, 6]
+-- Main> flattenL [[1],[2],[3],[]]
+-- [1, 2, 3]
+-- Main> flattenL [[1],[],[2],[]]
+-- [1, 2]
 
+total
+flattenL: (1 _ : Lin.List (Lin.List a)) -> Lin.List a
+flattenL = ?flattenL_rhs
+
+
+
+--  Ülesanne 3
+
+-- Kirjuta protseduur mc c, nii et see genereerib n arvu paari (x,y), 
+-- kus x ja y on vahemikust -32768-st 32768-ni.
+-- 
+-- Protseduur trükib välja arvu, mitme genereeritud paari puhul kehtib
+-- x*x+y*y < 32768*32768 .
+
+mc : Int -> IO ()
+mc n = ?mc_rhs
+
+
+-- Main> :exec (mc 100)
+-- 76
+-- Main> :exec (mc 100)
+-- 80
+-- Main> :exec (mc 100)
+-- 77
+-- Main> :exec (mc 10000)
+-- 7872
+-- Main> :exec (mc 100000)
+-- 78267
